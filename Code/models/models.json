@@ -1,0 +1,4 @@
+{
+  "tag_student.pt": "runs\\student\\chain_all\\weights\\last.pt",
+  "person": "person_yolo26s.pt (YOLO26s, imgsz 960)"
+}
