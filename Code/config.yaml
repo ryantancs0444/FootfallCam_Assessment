@@ -1,0 +1,20 @@
+# Central configuration. Code reads these values; nothing below is hard-coded in src/.
+# Values chosen on 10 Dec 2026 (reasons in DECISIONS.md). Frame size is read from the video.
+teachers:
+  yoloe:  {weights: runs/weights/yoloe-11l-seg.pt, prompts: [pdf_img_1, pdf_img_2], conf: 0.001, iou: 0.5,
+           max_det: 10, operating_threshold: 0.25, low_threshold: 0.10, weight: 1.0}
+  sam3:   {model: facebook/sam3, dtype: float16, exemplars: [pdf_img_1, pdf_img_2], keep_top: 10,
+           operating_threshold: 0.50, low_threshold: 0.30, weight: 1.0}
+consensus: {iou_thr: 0.3, gold_votes: 2, silver_score: 0.7}
+stitch:    {max_gap_frames: 10, velocity_frames: 5, tolerance_frac_diag: 0.01,
+            tolerance_mode: per_frame,   # user's choice 10 Dec: 1% of diagonal x (gap+1). fixed = flat 1% (finds 0 here). Change only on the user's word.
+            require_unique: true}
+temporal:  {window_frames: 3, max_rel_shift: 0.15, propagate_max_span_frames: 12}
+negatives: {min_cooccur_frames: 1, silent_yoloe_below: 0.25, silent_sam3_below: 0.50,
+            ratio_to_positives: 3, hard_fraction: 0.3}
+synth:     {per_real_positive: 1.0, exemplars: [tag_crop_0, tag_crop_1, tag_crop_2],
+            tag_width_frame_px: [12, 24], tag_width_crop_px_clip: [20, 80]}
+dataset:   {image_format: png, seed: 0}
+selection: {precision_target: 0.95, threshold_grid: [0.05, 0.95, 0.01], min_predicted_positives: 20,
+            t_low_fractions: [0.4, 0.5, 0.6, 0.7, 0.8, 0.9]}
+decision:  {t_high: 0.68, t_low: 0.272, link_window: 5, max_gap: 3}   # t_high from P4, t_low from P5 (choose_hysteresis.py)
