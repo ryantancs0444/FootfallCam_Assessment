@@ -1,0 +1,6 @@
+# Lint only (no formatting): pyflakes rules catch unused imports/variables, redefinitions and undefined names.
+# Run: .\.venv\Scripts\python.exe -m ruff check .
+extend-exclude = ["data", "runs", "outputs", ".venv"]
+
+[lint]
+select = ["F"]
