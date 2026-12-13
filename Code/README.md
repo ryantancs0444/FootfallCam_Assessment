@@ -1,6 +1,6 @@
 # Staff name-tag detection
 
-Finds the frames of an overhead fisheye video in which a staff member is present, and gives the (x, y) centre of each staff member's box. **A person counts as staff in a frame only if their name tag is visible in that frame.** No frame was labelled by hand: labels come from two teacher models, the PDF exemplars, synthetic tags and temporal rules (see [docs/WRITEUP.md](docs/WRITEUP.md)).
+Finds the frames of an overhead fisheye video in which a staff member is present, and gives the (x, y) centre of each staff member's box. **A person counts as staff in a frame only if their name tag is visible in that frame.** No frame was labelled by hand: labels come from two teacher models, the PDF exemplars, synthetic tags and temporal rules (see [the full write-up](../extended/Technical_Assessment_Results_full.docx)).
 
 | stage | model | speed on an RTX 5060 |
 |---|---|---|
@@ -48,14 +48,14 @@ Written to `outputs/<video name>_gpu/`:
 | `timeline.png`, `trajectory.png` | staff presence over time; staff centre paths |
 | `summary.json` | settings, timing, counts |
 
-## Results on the sample (details in [docs/WRITEUP.md](docs/WRITEUP.md))
+## Results on the sample (details in [the full write-up](../extended/Technical_Assessment_Results_full.docx))
 
 - Human-checked crops (stratified, 127 decided): **precision 0.961** (95% CI 0.868–0.989). Recall is not estimated from that sample; among randomly drawn predicted-negative crops, 1 of 44 had a visible tag.
 - 137 of 1341 frames with staff, up to 2 staff at once.
 
 ## Training on more videos
 
-The labelling scripts take `--video-name NAME` and keep each video's data in `data/videos/NAME/`. `scripts/build_dataset.py --split video --videos sample NAME` pools the videos into one dataset, with folds that each validate on a whole unseen video. See [docs/USER_GUIDE.md](docs/USER_GUIDE.md), Part D.
+The labelling scripts take `--video-name NAME` and keep each video's data in `data/videos/NAME/`. `scripts/build_dataset.py --split video --videos sample NAME` pools the videos into one dataset, with folds that each validate on a whole unseen video.
 
 ## Repository
 
@@ -71,4 +71,3 @@ The labelling scripts take `--video-name NAME` and keep each video's data in `da
 | `progress/` | phase reports P0–P7 |
 | `tests/` | `.\.venv\Scripts\python.exe -m pytest tests -q` |
 | `ruff.toml`, `requirements-dev.txt` | lint: `.\.venv\Scripts\python.exe -m ruff check .` |
-| `docs/USER_GUIDE.md` | step-by-step guide to every script |
