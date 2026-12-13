@@ -1,0 +1,19 @@
+﻿# Data and generated outputs (not committed)
+data/
+runs/
+outputs/
+
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large media and caches
+*.mp4
+*.cache
+
+# Local-only folders
+local_archive/
+
+submission/
